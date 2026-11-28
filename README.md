@@ -1,24 +1,20 @@
 # Bilibili 视频音画不同步调整器
 
-> A lightweight Chromium (Edge / Chrome) Manifest V3 extension for fixing audio-video desync on HTML5 video players such as Bilibili, supporting bidirectional audio/video delay adjustment.
-
 基于 Web Audio API 与 Canvas 帧缓冲，动态调节网页 HTML5 视频（如 B 站）的音画延迟，解决视频播放时的音画不同步问题。
 
-## 核心功能与设计亮点
+> A lightweight Chromium (Edge / Chrome) Manifest V3 extension for fixing audio-video desync on HTML5 video players such as Bilibili, supporting bidirectional audio/video delay adjustment.
 
-- **双向延迟调节（双引擎）**
+## 核心功能
+
+- **音画不同步调节**
   - **正延迟（`> 0 ms`，声音超前）**：通过 Web Audio API `DelayNode`（支持最高 179.9 秒）延后声音输出。
   - **负延迟（`< 0 ms`，声音滞后）**：通过 `requestVideoFrameCallback` + `createImageBitmap` + Canvas 帧缓冲延后画面；覆盖层使用 `pointer-events: none` 且紧邻 `<video>` 元素，不遮挡弹幕与播放器控制栏，并内置 DRM / 跨域异常自动回退与内存保护。
-- **极简交互**
-  - 提供 `-1500 ms ~ +1500 ms` 滑块（步长 `50 ms`）与 `-200 / -50 / +50 / +200 ms` 微调按钮。
-  - 点击右上角延迟数值可原位输入任意整数延迟（范围不受滑块上下限限制）。
-  - 支持一键 `重置` 归零；状态提示平时留白，仅在异常或大内存占用时提醒。
 - **随倍速自动调整延迟**
   - 点击左下角齿轮展开设置面板，该选项默认开启。
-  - 监听原生 `ratechange` 事件，无论通过播放器倍速菜单还是长按 `→` 触发 1.5x / 2x / 3x 等倍速，均自动按当前倍速缩放实际延迟。
+  - 无论通过播放器倍速菜单还是长按 `→` 触发 1.5x / 2x / 3x 等倍速，均自动按当前倍速缩放实际延迟。
 - **暂停秒定格与进度条同步**
   - 视频暂停时立即冻结音频输出或画面帧消费。
-  - 拖动进度条（监听 `seeked` 事件）自动清理残留缓冲。
+  - 拖动进度条自动清理残留缓冲。
 
 ## 目录结构
 
@@ -30,10 +26,18 @@ bili-audio-delay/
 └── icons/          # 扩展图标资源（16 / 32 / 48 / 128 px）
 ```
 
-## 本地安装方式
+## 安装方式
+
+### 方式一：Microsoft Edge 商店一键安装（推荐）
+
+如果你使用的是 **Microsoft Edge** 浏览器，无需下载源码或开启开发者模式，直接前往官方商店页点击「获取」即可安装：
+
+👉 [![Edge Add-ons](https://img.shields.io/badge/Microsoft%20Edge-Add--ons%20商店安装-0078D7?logo=microsoftedge&logoColor=white)](https://microsoftedge.microsoft.com/addons/detail/bilibili%E8%A7%86%E9%A2%91%E9%9F%B3%E7%94%BB%E4%B8%8D%E5%90%8C%E6%AD%A5%E8%B0%83%E6%95%B4%E5%99%A8/ifehkhlnadeiadcoikclolmlppgodekk?hl=zh-CN) 👈
+
+### 方式二：本地加载安装（Chrome / Edge 通用）
 
 1. 下载或克隆本仓库到本地目录。
-2. 打开 **Microsoft Edge**（`edge://extensions/`）或 **Google Chrome**（`chrome://extensions/`）的扩展程序管理页面。
+2. 打开 Microsoft Edge（`edge://extensions/`）或 Google Chrome（`chrome://extensions/`）的扩展程序管理页面。
 3. 开启右上角的 **开发人员模式**（Developer mode）。
 4. 点击 **加载解压缩的扩展**（Load unpacked），选择本项目根目录（包含 `manifest.json` 的文件夹）。
 5. 打开 Bilibili 或其他包含 HTML5 `<video>` 的网页，点击浏览器工具栏中的扩展图标即可开始调节。
