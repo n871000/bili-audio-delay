@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Bilibili视频音画不同步调整器",
+  "version": "1.0.0",
+  "description": "使用 Web Audio API 与 Canvas 帧缓冲动态调节网页 HTML5 视频（如 B 站）的音画延迟，以解决音画不同步问题",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "default_popup": "popup.html",
+    "default_title": "调节视频声音延迟"
+  }
+}
