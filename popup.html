@@ -5,6 +5,55 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>视频音画延迟调节</title>
   <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #fff;
+      --text-primary: #222;
+      --text-secondary: #24292f;
+      --text-muted: #777;
+      --text-subtle: #555;
+      --text-icon: #57606a;
+      --accent: #00a1d6;
+      --accent-hover-bg: #f0f9fd;
+      --accent-active-bg: #eef7fc;
+      --accent-active-border: #b6e0f2;
+      --status-error: #cf222e;
+      --status-warn: #9a6700;
+      --btn-bg: #f6f8fa;
+      --btn-hover: #eaeef2;
+      --icon-hover-bg: #f0f3f6;
+      --border: #d0d7de;
+      --divider: #eaeef2;
+      --menu-bg: #fff;
+      --menu-shadow: rgba(0, 0, 0, 0.13);
+      --switch-bg: #d0d7de;
+      --switch-knob-shadow: rgba(0, 0, 0, 0.18);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #1f2328;
+        --text-primary: #e6edf3;
+        --text-secondary: #d0d7de;
+        --text-muted: #8b949e;
+        --text-subtle: #8b949e;
+        --text-icon: #8b949e;
+        --accent: #29b6f6;
+        --accent-hover-bg: rgba(41, 182, 246, 0.14);
+        --accent-active-bg: rgba(41, 182, 246, 0.16);
+        --accent-active-border: rgba(41, 182, 246, 0.45);
+        --status-error: #f85149;
+        --status-warn: #d29922;
+        --btn-bg: #2b313a;
+        --btn-hover: #363d47;
+        --icon-hover-bg: #363d47;
+        --border: #3d444d;
+        --divider: #30363d;
+        --menu-bg: #262b33;
+        --menu-shadow: rgba(0, 0, 0, 0.45);
+        --switch-bg: #484f58;
+        --switch-knob-shadow: rgba(0, 0, 0, 0.35);
+      }
+    }
     * {
       box-sizing: border-box;
     }
@@ -14,8 +63,8 @@
       padding: 14px 16px;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
       font-size: 13px;
-      color: #222;
-      background: #fff;
+      color: var(--text-primary);
+      background: var(--bg);
     }
     .header {
       display: flex;
@@ -30,7 +79,7 @@
     }
     .value-badge {
       font-weight: 600;
-      color: #00a1d6;
+      color: var(--accent);
       font-variant-numeric: tabular-nums;
       cursor: text;
       padding: 1px 4px;
@@ -40,8 +89,8 @@
     }
     .value-badge:hover,
     .value-badge:focus-visible {
-      background: #f0f9fd;
-      border-bottom-color: #00a1d6;
+      background: var(--accent-hover-bg);
+      border-bottom-color: var(--accent);
       outline: none;
     }
     .value-edit-wrap {
@@ -59,29 +108,29 @@
       font-weight: 600;
       font-variant-numeric: tabular-nums;
       text-align: right;
-      color: #00a1d6;
-      border: 1px solid #00a1d6;
+      color: var(--accent);
+      border: 1px solid var(--accent);
       border-radius: 4px;
       outline: none;
-      background: #fff;
+      background: var(--bg);
     }
     .value-unit {
       font-size: 12px;
       font-weight: 600;
-      color: #00a1d6;
+      color: var(--accent);
     }
     input[type="range"] {
       width: 100%;
       margin: 0;
       cursor: pointer;
-      accent-color: #00a1d6;
+      accent-color: var(--accent);
     }
     .ticks {
       position: relative;
       display: flex;
       justify-content: space-between;
       font-size: 11px;
-      color: #777;
+      color: var(--text-muted);
       margin-top: 3px;
       margin-bottom: 10px;
     }
@@ -107,13 +156,13 @@
       margin-bottom: 8px;
       font-size: 12px;
       line-height: 1.4;
-      color: #555;
+      color: var(--text-subtle);
     }
     .status.error {
-      color: #cf222e;
+      color: var(--status-error);
     }
     .status.warn {
-      color: #9a6700;
+      color: var(--status-warn);
     }
     .actions {
       display: flex;
@@ -130,20 +179,23 @@
       border: 1px solid transparent;
       border-radius: 4px;
       background: transparent;
-      color: #57606a;
+      color: var(--text-icon);
       transition: background-color 0.15s, color 0.15s, border-color 0.15s;
     }
     .icon-btn:hover {
-      background: #f0f3f6;
-      color: #24292f;
+      background: var(--icon-hover-bg);
+      color: var(--text-secondary);
     }
     .icon-btn.active,
     .icon-btn[aria-expanded="true"] {
-      background: #eef7fc;
-      border-color: #b6e0f2;
-      color: #00a1d6;
+      background: var(--accent-active-bg);
+      border-color: var(--accent-active-border);
+      color: var(--accent);
     }
     .settings-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
       margin-top: 10px;
     }
     .settings-panel[hidden] {
@@ -151,18 +203,71 @@
     }
     .divider {
       height: 1px;
-      background: #eaeef2;
-      margin-bottom: 10px;
+      background: var(--divider);
+      margin-bottom: 2px;
     }
     .setting-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
+      min-height: 26px;
       font-size: 12px;
-      color: #24292f;
+      color: var(--text-secondary);
       cursor: pointer;
       user-select: none;
+    }
+    .setting-row[hidden] {
+      display: none;
+    }
+    .setting-row.is-disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .mode-picker {
+      position: relative;
+      flex-shrink: 0;
+    }
+    .mode-picker > button { padding: 2px 7px; }
+    .mode-picker > button::after { content: "▾"; margin-left: 4px; }
+    .mode-picker > button:disabled { cursor: not-allowed; }
+    .mode-menu {
+      position: absolute;
+      right: 0;
+      bottom: calc(100% + 4px);
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: max(72px, 100%);
+      white-space: nowrap;
+      padding: 3px;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      background: var(--menu-bg);
+      box-shadow: 0 2px 8px var(--menu-shadow);
+    }
+    .mode-menu[hidden] {
+      display: none;
+    }
+    .mode-menu button {
+      display: block;
+      width: 100%;
+      padding: 4px 8px;
+      border: 0;
+      background: transparent;
+      text-align: left;
+    }
+    .mode-menu button:hover {
+      background: var(--accent-active-bg);
+    }
+    .mode-menu button[aria-pressed="true"] {
+      background: var(--accent-active-bg);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .switch input:disabled + .switch-slider {
+      cursor: not-allowed;
     }
     .switch {
       position: relative;
@@ -181,7 +286,7 @@
       position: absolute;
       inset: 0;
       border-radius: 999px;
-      background: #d0d7de;
+      background: var(--switch-bg);
       transition: background-color 0.15s;
       cursor: pointer;
     }
@@ -194,30 +299,30 @@
       top: 2px;
       border-radius: 50%;
       background: #fff;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+      box-shadow: 0 1px 2px var(--switch-knob-shadow);
       transition: transform 0.15s;
     }
     .switch input:checked + .switch-slider {
-      background: #00a1d6;
+      background: var(--accent);
     }
     .switch input:checked + .switch-slider::before {
       transform: translateX(14px);
     }
     .switch input:focus-visible + .switch-slider {
-      outline: 2px solid #00a1d6;
+      outline: 2px solid var(--accent);
       outline-offset: 2px;
     }
     button {
       padding: 4px 10px;
       font-size: 12px;
-      border: 1px solid #d0d7de;
+      border: 1px solid var(--border);
       border-radius: 4px;
-      background: #f6f8fa;
-      color: #24292f;
+      background: var(--btn-bg);
+      color: var(--text-secondary);
       cursor: pointer;
     }
     button:hover {
-      background: #eaeef2;
+      background: var(--btn-hover);
     }
   </style>
 </head>
@@ -287,6 +392,28 @@
         <span class="switch-slider"></span>
       </span>
     </label>
+    <div id="smoothRateChangeRow" class="setting-row">
+      <span id="modeLabel">切换倍速时平滑过渡音频</span>
+      <div class="mode-picker">
+        <button id="smoothRateChangeButton" type="button" aria-labelledby="modeLabel smoothRateChangeButton" aria-expanded="false" aria-controls="smoothRateChangeMenu">高</button>
+        <div id="smoothRateChangeMenu" class="mode-menu" role="group" aria-labelledby="modeLabel" hidden>
+          <button type="button" data-mode="off">关</button>
+          <button type="button" data-mode="low">低</button>
+          <button type="button" data-mode="high">高</button>
+        </div>
+      </div>
+    </div>
+    <div class="setting-row">
+      <span id="seekSyncLabel">拖动进度条后同步策略</span>
+      <div class="mode-picker">
+        <button id="seekSyncButton" type="button" aria-labelledby="seekSyncLabel seekSyncButton" aria-expanded="false" aria-controls="seekSyncMenu">全程同步</button>
+        <div id="seekSyncMenu" class="mode-menu" role="group" aria-labelledby="seekSyncLabel" hidden>
+          <button type="button" data-mode="off">关闭</button>
+          <button type="button" data-mode="zero-wait">零等待</button>
+          <button type="button" data-mode="sync-start">全程同步</button>
+        </div>
+      </div>
+    </div>
   </div>
 
   <script src="popup.js"></script>
