@@ -385,6 +385,13 @@
 
   <div id="settingsPanel" class="settings-panel" hidden>
     <div class="divider"></div>
+    <label class="setting-row" for="rememberDelayToggle">
+      <span>记住延迟设置（B 站）</span>
+      <span class="switch">
+        <input id="rememberDelayToggle" type="checkbox" />
+        <span class="switch-slider"></span>
+      </span>
+    </label>
     <label class="setting-row" for="scaleByRateToggle">
       <span>随倍速自动调整延迟</span>
       <span class="switch">
@@ -416,6 +423,7 @@
     </div>
   </div>
 
+  <script src="engine.js"></script>
   <script src="popup.js"></script>
 </body>
 </html>
